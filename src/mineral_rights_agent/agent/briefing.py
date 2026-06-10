@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+from mineral_rights_agent.agent.llm import LLMClient, LLMMode, maybe_generate_with_llm
+
 
 class ToolClient(Protocol):
     async def call_tool(self, server_key: str, tool_name: str, arguments: dict[str, Any]) -> Any:
@@ -18,6 +20,19 @@ class BriefingRequest:
 
 
 async def generate_briefing(client: ToolClient, request: BriefingRequest) -> str:
+    return await generate_briefing_with_llm(
+        client=client,
+        request=request,
+        llm_mode="off",
+    )
+
+
+async def generate_briefing_with_llm(
+    client: ToolClient,
+    request: BriefingRequest,
+    llm_mode: LLMMode = "auto",
+    llm_client: LLMClient | None = None,
+) -> str:
     news = await client.call_tool(
         "news",
         "search",
@@ -40,7 +55,30 @@ async def generate_briefing(client: ToolClient, request: BriefingRequest) -> str
         {"commodity": request.price_commodity, "days": request.days},
     )
 
-    return render_markdown(request=request, articles=articles, resources=resources, trend=trend)
+    fallback_markdown = render_markdown(
+        request=request,
+        articles=articles,
+        resources=resources,
+        trend=trend,
+    )
+    facts = {
+        "request": {
+            "topic": request.topic,
+            "days": request.days,
+            "project": request.project,
+            "price_commodity": request.price_commodity,
+        },
+        "articles": articles,
+        "resources": resources,
+        "trend": trend,
+    }
+    return await maybe_generate_with_llm(
+        mode=llm_mode,
+        topic=request.topic,
+        facts=facts,
+        fallback_markdown=fallback_markdown,
+        client=llm_client,
+    )
 
 
 def render_markdown(

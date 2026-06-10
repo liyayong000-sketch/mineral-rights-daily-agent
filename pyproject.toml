@@ -5,6 +5,7 @@ description = "MCP-based mineral rights daily briefing agent for mining news, re
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+  "httpx>=0.28.0",
   "mcp>=1.9.0",
   "pydantic>=2.7.0",
 ]

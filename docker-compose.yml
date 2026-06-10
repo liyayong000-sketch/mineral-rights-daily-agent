@@ -7,7 +7,13 @@ services:
         "-m",
         "mineral_rights_agent.agent.cli",
         "--topic",
-        "Pilbara lithium",
+        "Pilbara 锂矿",
         "--days",
-        "7"
+        "7",
+        "--llm-mode",
+        "auto"
       ]
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}

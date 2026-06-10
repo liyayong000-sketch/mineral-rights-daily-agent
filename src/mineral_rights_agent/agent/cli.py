@@ -4,7 +4,7 @@ import argparse
 import asyncio
 from pathlib import Path
 
-from mineral_rights_agent.agent.briefing import BriefingRequest, generate_briefing
+from mineral_rights_agent.agent.briefing import BriefingRequest, generate_briefing_with_llm
 from mineral_rights_agent.agent.mcp_client import MCPToolClient
 
 
@@ -18,6 +18,15 @@ def build_parser() -> argparse.ArgumentParser:
         default="lithium_carbonate",
         help="Commodity key for price trend, for example lithium_carbonate or nickel.",
     )
+    parser.add_argument(
+        "--llm-mode",
+        choices=["auto", "off", "required"],
+        default="auto",
+        help=(
+            "LLM generation mode. auto uses LLM only when an API key is configured; "
+            "off always uses deterministic template; required fails without LLM."
+        ),
+    )
     parser.add_argument("--out", type=Path, help="Optional Markdown output path.")
     return parser
 
@@ -29,7 +38,11 @@ async def run(args: argparse.Namespace) -> str:
         project=args.project,
         price_commodity=args.commodity,
     )
-    markdown = await generate_briefing(MCPToolClient(), request)
+    markdown = await generate_briefing_with_llm(
+        MCPToolClient(),
+        request,
+        llm_mode=args.llm_mode,
+    )
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(markdown, encoding="utf-8")
