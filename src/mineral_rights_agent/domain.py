@@ -23,6 +23,14 @@ def _terms(query: str) -> set[str]:
         terms.add("nickel")
     if "澳" in query or "西澳" in query:
         terms.update({"australia", "western"})
+    if "关键矿产" in query:
+        terms.update({"critical", "minerals"})
+    if "政策" in query:
+        terms.add("policy")
+    if "审批" in query or "许可" in query:
+        terms.update({"approval", "approvals", "permitting"})
+    if "风险" in query:
+        terms.add("risk")
     return terms
 
 
