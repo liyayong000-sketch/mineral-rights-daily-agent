@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from typing import Any, Literal
 
 import httpx
+from dotenv import find_dotenv, load_dotenv
 
 LLMMode = Literal["auto", "off", "required"]
 
@@ -18,6 +19,9 @@ class LLMSettings:
 
     @classmethod
     def from_env(cls) -> LLMSettings:
+        dotenv_path = find_dotenv(usecwd=True)
+        if dotenv_path:
+            load_dotenv(dotenv_path)
         return cls(
             api_key=os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY"),
             base_url=os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
@@ -53,6 +57,7 @@ class LLMClient:
                     "content": (
                         "你是矿业投研日报 Agent。只基于用户提供的结构化事实写中文 Markdown，"
                         "不得编造事实、价格、日期或链接。必须保留引用链接。"
+                        "只输出 Markdown 正文，第一行必须是一级标题，不要寒暄、解释或添加前言。"
                     ),
                 },
                 {
@@ -76,7 +81,7 @@ class LLMClient:
 
         data = response.json()
         content = data["choices"][0]["message"]["content"].strip()
-        return content if content else fallback_markdown
+        return _normalize_markdown(content) if content else fallback_markdown
 
 
 def _build_prompt(*, topic: str, facts: dict[str, Any], fallback_markdown: str) -> str:
@@ -89,6 +94,17 @@ def _build_prompt(*, topic: str, facts: dict[str, Any], fallback_markdown: str) 
         "不能新增事实，不能改变数值。\n\n"
         f"{fallback_markdown}"
     )
+
+
+def _normalize_markdown(content: str) -> str:
+    marker = "# "
+    if content.startswith(marker):
+        return content
+
+    index = content.find(f"\n{marker}")
+    if index >= 0:
+        return content[index + 1 :].strip()
+    return content
 
 
 async def maybe_generate_with_llm(
