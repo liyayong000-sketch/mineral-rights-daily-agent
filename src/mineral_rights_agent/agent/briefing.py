@@ -49,79 +49,83 @@ def render_markdown(
     resources: dict[str, Any],
     trend: dict[str, Any],
 ) -> str:
-    title = f"# Mineral Rights Daily: {request.topic}"
+    title = f"# 矿权日报：{request.topic}"
     lines = [
         title,
         "",
-        f"- Lookback window: {request.days} days",
-        "- Generated from MCP tools: mining-news-mcp, mineral-pdf-mcp, lme-price-mcp",
+        f"- 回看窗口：近 {request.days} 天",
+        "- 数据工具：mining-news-mcp、mineral-pdf-mcp、lme-price-mcp",
         "",
-        "## Executive Summary",
+        "## 执行摘要",
     ]
 
     if articles:
         lead = articles[0]
         lines.append(
-            f"- {lead['title']}: {lead['summary']} [{lead['source']}]({lead['url']})"
+            f"- 新闻主线：{_article_title(lead)}。{_article_summary(lead)} "
+            f"[{lead['source']}]({lead['url']})"
         )
     lines.append(
-        f"- {trend['commodity']} moved {trend['direction']} by {trend['change_pct']}% "
-        f"from {trend['start_date']} to {trend['end_date']}."
+        f"- 价格走势：{_commodity_label(trend['commodity'])} 从 {trend['start_date']} "
+        f"到 {trend['end_date']} {_direction_label(trend['direction'])} "
+        f"{abs(float(trend['change_pct']))}%。"
     )
     if resources.get("status") == "extracted":
         lines.append(
-            f"- Resource data extracted for {resources['project']} "
-            f"({resources['report_standard']}, effective {resources['effective_date']})."
+            f"- 资源量：已抽取 {resources['project']} 的资源表，报告口径为 "
+            f"{resources['report_standard']}，生效日期 {resources['effective_date']}。"
         )
     else:
-        lines.append("- Resource extraction abstained because no reliable table was found.")
+        lines.append("- 资源量：未找到可信资源表，系统已 abstain，建议人工复核。")
 
-    lines.extend(["", "## News Signals"])
+    lines.extend(["", "## 新闻信号"])
     for article in articles:
         lines.append(
-            f"- **{article['published_at']} | {article['title']}**: {article['summary']} "
-            f"[source]({article['url']})"
+            f"- **{article['published_at']} | {_article_title(article)}**："
+            f"{_article_summary(article)} "
+            f"[来源]({article['url']})"
         )
 
-    lines.extend(["", "## Resource Snapshot"])
+    lines.extend(["", "## 资源量快照"])
     if resources.get("status") == "extracted":
-        lines.append(f"- Issuer: {resources['issuer']}")
-        lines.append(f"- Project: {resources['project']}")
-        lines.append(f"- Source PDF: {resources['source_pdf']}")
+        lines.append(f"- 发布方：{resources['issuer']}")
+        lines.append(f"- 项目：{resources['project']}")
+        lines.append(f"- 来源报告：{resources['source_pdf']}")
         lines.append("")
-        lines.append("| Class | Ore (Mt) | Grade | Contained metal | Confidence | Page |")
+        lines.append("| 资源类别 | 矿石量 (Mt) | 品位 | 金属量 | 置信度 | 页码 |")
         lines.append("| --- | ---: | ---: | ---: | ---: | ---: |")
         for row in resources["tables"]:
             lines.append(
-                f"| {row['resource_class']} | {row['ore_mt']} | "
+                f"| {_resource_class_label(row['resource_class'])} | {row['ore_mt']} | "
                 f"{row['grade']} {row['grade_unit']} | "
                 f"{row['contained_metal']} {row['contained_metal_unit']} | "
                 f"{row['confidence']} | {row['page']} |"
             )
     else:
-        lines.append(f"- ABSTAIN: {resources.get('reason', 'Unknown reason')}")
+        lines.append(f"- ABSTAIN：{resources.get('reason', '未知原因')}")
 
-    lines.extend(["", "## Price Trend"])
+    lines.extend(["", "## 价格走势"])
     lines.append(
-        f"- {trend['commodity']}: {trend['start_price']} -> {trend['end_price']} "
-        f"{trend['currency']}/{trend['unit']} ({trend['change_pct']}%)."
+        f"- {_commodity_label(trend['commodity'])}：{trend['start_price']} -> "
+        f"{trend['end_price']} {trend['currency']}/{trend['unit']}，"
+        f"变动 {trend['change_pct']}%。"
     )
     lines.append(
-        f"- Average over window: {trend['average_price']} "
-        f"{trend['currency']}/{trend['unit']}."
+        f"- 窗口均价：{trend['average_price']} "
+        f"{trend['currency']}/{trend['unit']}。"
     )
-    lines.append(f"- Source: {trend['source']}.")
+    lines.append(f"- 来源：{trend['source']}。")
 
     risk_items = _collect_risks(articles, trend, resources)
-    lines.extend(["", "## Risk Notes"])
+    lines.extend(["", "## 风险提示"])
     for risk in risk_items:
-        lines.append(f"- {risk}")
+        lines.append(f"- {_risk_label(risk)}")
 
-    lines.extend(["", "## Citations"])
+    lines.extend(["", "## 引用来源"])
     for article in articles:
-        lines.append(f"- [{article['title']}]({article['url']})")
+        lines.append(f"- [{_article_title(article)}]({article['url']})")
     if resources.get("status") == "extracted":
-        lines.append(f"- [{resources['project']} resource statement]({resources['source_pdf']})")
+        lines.append(f"- [{resources['project']} 资源报告]({resources['source_pdf']})")
     lines.append(f"- {trend['source']}")
     lines.append("")
     return "\n".join(lines)
@@ -145,3 +149,54 @@ def _collect_risks(
         risks.append("resource table unavailable; manual review required")
 
     return risks[:6] or ["No material risk signal was detected in the available inputs."]
+
+
+def _article_title(article: dict[str, Any]) -> str:
+    return article.get("title_zh") or article["title"]
+
+
+def _article_summary(article: dict[str, Any]) -> str:
+    return article.get("summary_zh") or article["summary"]
+
+
+def _commodity_label(value: str) -> str:
+    labels = {
+        "lithium_carbonate": "碳酸锂",
+        "spodumene": "锂辉石精矿",
+        "nickel": "镍",
+    }
+    return labels.get(value, value)
+
+
+def _direction_label(value: str) -> str:
+    labels = {
+        "up": "上涨",
+        "down": "下跌",
+        "flat": "持平",
+    }
+    return labels.get(value, value)
+
+
+def _resource_class_label(value: str) -> str:
+    labels = {
+        "Indicated": "控制资源量",
+        "Inferred": "推断资源量",
+    }
+    return labels.get(value, value)
+
+
+def _risk_label(value: str) -> str:
+    labels = {
+        "short pricing windows": "定价窗口缩短，合同价格波动传导更快",
+        "China converter demand": "中国锂盐加工厂需求仍是短期核心变量",
+        "margin sensitivity": "锂辉石价格和加工成本变化会放大利润敏感性",
+        "permitting execution": "审批提速仍存在落地执行风险",
+        "environmental assessment": "环保评估可能影响项目推进节奏",
+        "heritage consultation": "原住民遗产和社区协商仍需持续跟进",
+        "price volatility exceeded the daily briefing threshold": "价格波动超过日报阈值",
+        "resource table unavailable; manual review required": "资源表不可用，需要人工复核",
+        "No material risk signal was detected in the available inputs.": (
+            "当前输入未发现重大风险信号"
+        ),
+    }
+    return labels.get(value, value)

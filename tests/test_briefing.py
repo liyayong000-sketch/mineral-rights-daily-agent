@@ -26,9 +26,9 @@ async def test_generate_briefing_contains_required_sections():
         BriefingRequest(topic="Pilbara lithium", days=7),
     )
 
-    assert "# Mineral Rights Daily: Pilbara lithium" in markdown
-    assert "## News Signals" in markdown
-    assert "## Resource Snapshot" in markdown
-    assert "## Price Trend" in markdown
-    assert "## Risk Notes" in markdown
-    assert "## Citations" in markdown
+    assert "# 矿权日报：Pilbara lithium" in markdown
+    assert "## 新闻信号" in markdown
+    assert "## 资源量快照" in markdown
+    assert "## 价格走势" in markdown
+    assert "## 风险提示" in markdown
+    assert "## 引用来源" in markdown

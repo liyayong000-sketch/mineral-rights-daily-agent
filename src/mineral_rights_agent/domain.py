@@ -16,7 +16,14 @@ def _parse_date(value: str) -> date:
 
 
 def _terms(query: str) -> set[str]:
-    return {token.lower() for token in query.replace("-", " ").replace("_", " ").split() if token}
+    terms = {token.lower() for token in query.replace("-", " ").replace("_", " ").split() if token}
+    if "锂" in query:
+        terms.update({"lithium", "spodumene"})
+    if "镍" in query:
+        terms.add("nickel")
+    if "澳" in query or "西澳" in query:
+        terms.update({"australia", "western"})
+    return terms
 
 
 def search_news(query: str, days: int = 7, limit: int = 5) -> list[dict[str, Any]]:
@@ -51,6 +58,8 @@ def search_news(query: str, days: int = 7, limit: int = 5) -> list[dict[str, Any
             "source": item["source"],
             "published_at": item["published_at"],
             "summary": item["summary"],
+            "title_zh": item.get("title_zh", item["title"]),
+            "summary_zh": item.get("summary_zh", item["summary"]),
             "commodities": item["commodities"],
             "jurisdictions": item["jurisdictions"],
         }
