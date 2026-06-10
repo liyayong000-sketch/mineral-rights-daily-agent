@@ -1,0 +1,62 @@
+[
+  {
+    "id": "news-20260610-pilbara-shipment",
+    "title": "Pilbara Minerals reports steady spodumene shipments despite softer China spot demand",
+    "source": "Fixture Mining Desk",
+    "url": "https://www.pilbaraminerals.com.au/news/",
+    "published_at": "2026-06-10",
+    "commodities": ["lithium", "spodumene"],
+    "jurisdictions": ["Australia", "Western Australia", "China"],
+    "summary": "Pilbara Minerals maintained June shipment guidance while buyers in China continued to negotiate shorter pricing windows.",
+    "content": "Pilbara Minerals kept near-term spodumene concentrate shipment guidance unchanged. Traders reported that Chinese converters preferred shorter pricing windows because battery-grade lithium carbonate prices remained volatile. The operational signal is neutral to positive, but margin sensitivity remains high if spodumene prices lag freight and processing costs.",
+    "risks": ["short pricing windows", "China converter demand", "margin sensitivity"]
+  },
+  {
+    "id": "news-20260609-wa-approval",
+    "title": "Western Australia streamlines approvals for critical minerals processing hubs",
+    "source": "Fixture Policy Monitor",
+    "url": "https://www.wa.gov.au/organisation/department-of-energy-mines-industry-regulation-and-safety",
+    "published_at": "2026-06-09",
+    "commodities": ["lithium", "nickel", "rare earths"],
+    "jurisdictions": ["Australia", "Western Australia"],
+    "summary": "Western Australia announced a faster assessment lane for downstream critical minerals projects tied to existing mines.",
+    "content": "The policy update prioritizes permitting capacity for battery material and rare earth processing facilities located near established mining districts. Lithium producers with integrated downstream plans may benefit from shorter approval timelines, while new greenfield processing proposals still need environmental and heritage assessments.",
+    "risks": ["permitting execution", "environmental assessment", "heritage consultation"]
+  },
+  {
+    "id": "news-20260608-lithium-price",
+    "title": "Lithium carbonate rebounds as inventory drawdowns accelerate",
+    "source": "Fixture Price Wire",
+    "url": "https://www.fastmarkets.com/commodities/energy-transition/lithium/",
+    "published_at": "2026-06-08",
+    "commodities": ["lithium", "lithium carbonate"],
+    "jurisdictions": ["China"],
+    "summary": "Chinese spot lithium carbonate moved higher after cathode producers reported faster drawdowns of low-cost inventory.",
+    "content": "Spot lithium carbonate prices rose for a third session. Buyers remained cautious about long-term restocking, but several cathode producers increased short-term procurement after inventory cover dropped below planning targets. The rebound improves near-term sentiment for Australian spodumene exporters.",
+    "risks": ["inventory rebuild timing", "spot market volatility"]
+  },
+  {
+    "id": "news-20260607-port-headland",
+    "title": "Port Hedland bulk export schedule remains normal after maintenance window",
+    "source": "Fixture Logistics Brief",
+    "url": "https://www.pilbaraports.com.au/",
+    "published_at": "2026-06-07",
+    "commodities": ["iron ore", "lithium"],
+    "jurisdictions": ["Australia", "Western Australia"],
+    "summary": "Port Hedland berth availability normalized after scheduled maintenance, lowering near-term shipment disruption risk.",
+    "content": "Bulk commodity exporters reported normal berth availability after a maintenance window. The update does not directly change Pilbara lithium mine output, but it reduces the risk of near-term logistics bottlenecks across Western Australian export chains.",
+    "risks": ["weather disruption", "berth availability"]
+  },
+  {
+    "id": "news-20260606-china-ev-sales",
+    "title": "China EV sales mix supports high-nickel and LFP battery material demand",
+    "source": "Fixture Battery Materials",
+    "url": "https://www.iea.org/reports/global-ev-outlook-2025",
+    "published_at": "2026-06-06",
+    "commodities": ["lithium", "nickel"],
+    "jurisdictions": ["China"],
+    "summary": "EV sales data showed continued LFP strength and stable high-nickel demand, supporting lithium chemical consumption.",
+    "content": "Passenger EV sales remained resilient. LFP battery share continued to expand, while high-nickel battery demand held steady in premium models. Lithium demand remains supported, but raw material producers face pricing pressure if chemical inventories rebuild too quickly.",
+    "risks": ["battery chemistry mix", "chemical inventory"]
+  }
+]

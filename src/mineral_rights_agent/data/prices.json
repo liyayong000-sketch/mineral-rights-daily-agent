@@ -1,0 +1,155 @@
+{
+  "lithium_carbonate": [
+    {
+      "date": "2026-06-04",
+      "price": 78500,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    },
+    {
+      "date": "2026-06-05",
+      "price": 79200,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    },
+    {
+      "date": "2026-06-06",
+      "price": 79800,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    },
+    {
+      "date": "2026-06-07",
+      "price": 80100,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    },
+    {
+      "date": "2026-06-08",
+      "price": 81200,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    },
+    {
+      "date": "2026-06-09",
+      "price": 82600,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    },
+    {
+      "date": "2026-06-10",
+      "price": 83100,
+      "currency": "CNY",
+      "unit": "t",
+      "source": "Fixture Shanghai battery materials assessment"
+    }
+  ],
+  "spodumene": [
+    {
+      "date": "2026-06-04",
+      "price": 880,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    },
+    {
+      "date": "2026-06-05",
+      "price": 884,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    },
+    {
+      "date": "2026-06-06",
+      "price": 887,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    },
+    {
+      "date": "2026-06-07",
+      "price": 887,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    },
+    {
+      "date": "2026-06-08",
+      "price": 895,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    },
+    {
+      "date": "2026-06-09",
+      "price": 902,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    },
+    {
+      "date": "2026-06-10",
+      "price": 904,
+      "currency": "USD",
+      "unit": "dmt",
+      "source": "Fixture spodumene concentrate assessment"
+    }
+  ],
+  "nickel": [
+    {
+      "date": "2026-06-04",
+      "price": 18340,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    },
+    {
+      "date": "2026-06-05",
+      "price": 18190,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    },
+    {
+      "date": "2026-06-06",
+      "price": 18220,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    },
+    {
+      "date": "2026-06-07",
+      "price": 18220,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    },
+    {
+      "date": "2026-06-08",
+      "price": 18460,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    },
+    {
+      "date": "2026-06-09",
+      "price": 18530,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    },
+    {
+      "date": "2026-06-10",
+      "price": 18620,
+      "currency": "USD",
+      "unit": "t",
+      "source": "Fixture LME cash settlement"
+    }
+  ]
+}

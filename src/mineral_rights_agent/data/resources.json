@@ -1,0 +1,62 @@
+[
+  {
+    "project": "Pilgangoora Lithium Operation",
+    "issuer": "Pilbara Minerals",
+    "report_standard": "JORC-style fixture mapped to NI 43-101 resource fields for the MCP demo",
+    "source_pdf": "https://www.pilbaraminerals.com.au/investors/reports-and-presentations/",
+    "effective_date": "2026-03-31",
+    "notes": "Offline fixture used to demonstrate extraction schema, critic handoff, and daily briefing composition.",
+    "tables": [
+      {
+        "resource_class": "Indicated",
+        "ore_mt": 218.0,
+        "grade": 1.16,
+        "grade_unit": "% Li2O",
+        "contained_metal": 2.53,
+        "contained_metal_unit": "Mt Li2O equivalent",
+        "confidence": 0.86,
+        "page": 42
+      },
+      {
+        "resource_class": "Inferred",
+        "ore_mt": 94.0,
+        "grade": 1.02,
+        "grade_unit": "% Li2O",
+        "contained_metal": 0.96,
+        "contained_metal_unit": "Mt Li2O equivalent",
+        "confidence": 0.78,
+        "page": 43
+      }
+    ]
+  },
+  {
+    "project": "Gold Quarry Complex",
+    "issuer": "Newmont",
+    "report_standard": "NI 43-101 fixture",
+    "source_pdf": "https://www.newmont.com/investors/reports-and-filings/default.aspx",
+    "effective_date": "2026-01-15",
+    "notes": "Gold resource fixture for testing non-lithium extraction paths.",
+    "tables": [
+      {
+        "resource_class": "Indicated",
+        "ore_mt": 88.4,
+        "grade": 0.91,
+        "grade_unit": "g/t Au",
+        "contained_metal": 2586000,
+        "contained_metal_unit": "oz Au",
+        "confidence": 0.83,
+        "page": 118
+      },
+      {
+        "resource_class": "Inferred",
+        "ore_mt": 31.7,
+        "grade": 0.74,
+        "grade_unit": "g/t Au",
+        "contained_metal": 754000,
+        "contained_metal_unit": "oz Au",
+        "confidence": 0.71,
+        "page": 119
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "mining-news-mcp": {
+      "command": "D:\\mineral-rights-daily-agent\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "mineral_rights_agent.servers.mining_news"],
+      "env": {
+        "PYTHONPATH": "D:\\mineral-rights-daily-agent\\src"
+      }
+    },
+    "mineral-pdf-mcp": {
+      "command": "D:\\mineral-rights-daily-agent\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "mineral_rights_agent.servers.mineral_pdf"],
+      "env": {
+        "PYTHONPATH": "D:\\mineral-rights-daily-agent\\src"
+      }
+    },
+    "lme-price-mcp": {
+      "command": "D:\\mineral-rights-daily-agent\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "mineral_rights_agent.servers.lme_price"],
+      "env": {
+        "PYTHONPATH": "D:\\mineral-rights-daily-agent\\src"
+      }
+    }
+  }
+}

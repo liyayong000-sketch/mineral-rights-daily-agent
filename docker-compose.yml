@@ -1,0 +1,13 @@
+services:
+  mineral-rights-daily:
+    build: .
+    command:
+      [
+        "python",
+        "-m",
+        "mineral_rights_agent.agent.cli",
+        "--topic",
+        "Pilbara lithium",
+        "--days",
+        "7"
+      ]
